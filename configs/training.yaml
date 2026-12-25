@@ -1,0 +1,27 @@
+seed: 42
+dataset:
+  root: data/icbhi
+  prefer_official_split: true
+preprocessing:
+  target_sample_rate: 16000
+  bandpass_hz: [100, 2000]
+  zero_phase_offline: true
+  version: audio-preprocessing-v1
+features:
+  config_version: features-v2
+  n_mfcc: 20
+  n_mels: 64
+split:
+  group_by: patient_id
+  test_fraction: 0.20
+  validation_fraction: 0.20
+  cv_folds: 3
+models:
+  - DummyClassifier
+  - LogisticRegression
+  - SVM_RBF
+  - RandomForest
+  - XGBoost
+resources:
+  n_jobs: 1
+  max_ram_gb: 8

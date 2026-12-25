@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+*.py[cod]
+data/
+*.flac
+*.wav
+*.npz
+artifacts/
+state/
+*.joblib
+*.f32
